@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content Creation Tactics — @serenacreando</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --clay:      #C1714F;
+  --clay-dark: #9E5438;
+  --clay-pale: #F0E2D4;
+  --earth:     #1E1410;
+  --sand:      #E5D0B8;
+  --cream:     #FAF6EF;
+  --sage:      #6E7D63;
+  --smoke:     #A89D93;
+  --ivory:     #FDFAF5;
+  --gold:      #C9A84C;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--earth);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+
+/* noise */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:140px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 3rem;background:rgba(250,246,239,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(193,113,79,.12)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;
+  color:var(--clay);letter-spacing:.06em;text-decoration:none}
+.nav-label{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--smoke)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;background:var(--earth);display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hero-deco{position:absolute;inset:0;pointer-events:none}
+.hero-deco-circle{position:absolute;border-radius:50%;border:1px solid rgba(193,113,79,.1)}
+.hero-deco-circle:nth-child(1){width:500px;height:500px;top:-100px;right:-100px}
+.hero-deco-circle:nth-child(2){width:300px;height:300px;top:100px;right:60px}
+.hero-deco-circle:nth-child(3){width:150px;height:150px;top:200px;right:200px;background:rgba(193,113,79,.04)}
+
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:8rem 4rem 6rem 5rem;position:relative;z-index:2}
+.eyebrow{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--clay);display:flex;align-items:center;gap:.8rem;margin-bottom:2rem}
+.eyebrow::before{content:'';display:block;width:2rem;height:1px;background:var(--clay)}
+
+h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.8rem,5vw,5rem);
+  line-height:1.04;color:var(--ivory);margin-bottom:1.8rem}
+h1 em{font-style:italic;color:var(--clay)}
+
+.hero-body{font-size:.88rem;color:rgba(253,250,245,.45);line-height:1.8;max-width:400px;margin-bottom:3rem}
+
+.stat-row{display:flex;gap:2.5rem}
+.stat-item .n{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;color:var(--clay);line-height:1}
+.stat-item .l{font-size:.68rem;color:rgba(253,250,245,.3);letter-spacing:.05em;margin-top:.2rem}
+
+.hero-right{display:flex;align-items:center;justify-content:center;padding:6rem 4rem;position:relative;z-index:2}
+
+/* length visualizer */
+.length-viz{width:100%;max-width:380px}
+.lv-title{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--clay);margin-bottom:2rem}
+.lv-bars{display:flex;flex-direction:column;gap:.9rem}
+.lv-bar-row{display:flex;align-items:center;gap:1rem}
+.lv-label{font-family:'Space Mono',monospace;font-size:.6rem;color:rgba(253,250,245,.35);
+  width:60px;text-align:right;flex-shrink:0}
+.lv-track{flex:1;height:28px;background:rgba(255,255,255,.04);border-radius:3px;position:relative;overflow:hidden}
+.lv-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:.6rem;
+  font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.1em;color:rgba(255,255,255,.7);
+  white-space:nowrap;transition:width .8s ease}
+.lv-fill.s1{background:rgba(193,113,79,.85);width:55%}   /* 7-15s */
+.lv-fill.s2{background:rgba(193,113,79,.6);width:75%}    /* 15-30s */
+.lv-fill.s3{background:rgba(193,113,79,.35);width:60%}   /* 60-90s */
+.lv-fill.s4{background:rgba(193,113,79,.15);width:30%}   /* 90s+ */
+.lv-note{font-size:.65rem;color:rgba(253,250,245,.25);margin-top:.4rem;padding-left:72px}
+
+/* ── SHARED ── */
+section{padding:6rem 5rem}
+.sec-eyebrow{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--clay);display:flex;align-items:center;gap:.7rem;margin-bottom:1.2rem}
+.sec-eyebrow::before{content:'';display:block;width:1.6rem;height:1px;background:var(--clay)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(1.9rem,3.2vw,3.2rem);
+  line-height:1.08;margin-bottom:.5rem}
+h2 em{font-style:italic;color:var(--clay)}
+.sec-sub{font-size:.85rem;color:var(--smoke);line-height:1.7;max-width:560px;margin-bottom:3.5rem}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── LENGTH GUIDE ── */
+.length-section{background:var(--ivory)}
+.length-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+
+.lcard{border-radius:5px;overflow:hidden;border:1px solid var(--clay-pale);transition:box-shadow .3s,transform .3s;cursor:default}
+.lcard:hover{box-shadow:0 10px 40px rgba(193,113,79,.12);transform:translateY(-3px)}
+.lcard-top{padding:1.8rem 1.6rem 1.4rem;background:var(--clay-pale)}
+.lcard-time{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;color:var(--clay-dark);line-height:1;margin-bottom:.3rem}
+.lcard-name{font-size:.8rem;font-weight:500;color:var(--earth)}
+.lcard-body{padding:1.4rem 1.6rem;background:var(--ivory)}
+.lcard-body p{font-size:.8rem;color:#6a5f58;line-height:1.7;margin-bottom:1rem}
+.lcard-use{font-size:.75rem;color:var(--clay-dark);font-weight:500}
+.lcard-use span{display:block;color:#8a7f78;font-weight:400;font-size:.73rem;margin-top:.15rem}
+.lcard-badge{display:inline-block;margin-top:1rem;padding:.25rem .7rem;border-radius:2rem;
+  font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.1em}
+.badge-best{background:rgba(193,113,79,.15);color:var(--clay-dark)}
+.badge-good{background:rgba(107,125,99,.1);color:var(--sage)}
+.badge-story{background:rgba(201,168,76,.1);color:var(--gold)}
+
+/* retention rule box */
+.retention-rule{margin-top:2.5rem;padding:2rem 2.5rem;background:var(--earth);border-radius:5px;
+  display:flex;align-items:center;gap:2.5rem}
+.rr-stat{flex-shrink:0;text-align:center}
+.rr-big{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:600;color:var(--clay);line-height:1}
+.rr-small{font-size:.7rem;color:rgba(253,250,245,.35);margin-top:.2rem;font-family:'Space Mono',monospace}
+.rr-divider{width:1px;height:60px;background:rgba(255,255,255,.06);flex-shrink:0}
+.rr-text{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;
+  color:rgba(253,250,245,.65);line-height:1.6}
+.rr-text strong{color:var(--clay);font-style:normal}
+
+/* ── TRENDING AUDIO ── */
+.audio-section{background:var(--earth);color:var(--ivory)}
+.audio-section h2{color:var(--ivory)}
+
+.audio-system{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:0}
+
+.audio-how{display:flex;flex-direction:column;gap:1.5rem}
+
+.audio-step{display:flex;gap:1.2rem;align-items:flex-start;
+  padding:1.4rem;border:1px solid rgba(255,255,255,.06);border-radius:4px;
+  transition:border-color .3s}
+.audio-step:hover{border-color:rgba(193,113,79,.3)}
+.as-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;
+  color:rgba(193,113,79,.4);line-height:1;flex-shrink:0;width:2.5rem}
+.as-content{}
+.as-title{font-size:.85rem;font-weight:500;color:var(--ivory);margin-bottom:.3rem}
+.as-body{font-size:.78rem;color:rgba(253,250,245,.4);line-height:1.65}
+.as-tip{margin-top:.5rem;font-size:.72rem;color:var(--clay);font-family:'Space Mono',monospace}
+
+.audio-overlay{display:flex;flex-direction:column;gap:1.5rem}
+
+.overlay-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:4px;padding:1.6rem;transition:border-color .3s}
+.overlay-card:hover{border-color:rgba(193,113,79,.25)}
+.oc-tag{font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--clay);margin-bottom:.7rem}
+.oc-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--ivory);margin-bottom:.5rem}
+.oc-desc{font-size:.78rem;color:rgba(253,250,245,.4);line-height:1.65;margin-bottom:.9rem}
+.oc-example{background:rgba(193,113,79,.06);border-left:2px solid rgba(193,113,79,.4);
+  padding:.8rem 1rem;border-radius:0 3px 3px 0}
+.oc-example .ex-label{font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.12em;
+  text-transform:uppercase;color:rgba(193,113,79,.6);margin-bottom:.3rem}
+.oc-example p{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-style:italic;
+  color:rgba(253,250,245,.6);line-height:1.5}
+
+/* audio tip banner */
+.audio-trick{margin-top:2rem;padding:1.5rem 2rem;background:rgba(193,113,79,.08);
+  border:1px solid rgba(193,113,79,.2);border-radius:4px;display:flex;gap:1.2rem;align-items:flex-start}
+.at-icon{font-size:1.4rem;flex-shrink:0}
+.at-label{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--clay);margin-bottom:.4rem}
+.at-text{font-size:.8rem;color:rgba(253,250,245,.5);line-height:1.65}
+
+/* ── MODEL ACCOUNTS ── */
+.models-section{background:var(--cream)}
+.models-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+
+.model-card{border-radius:5px;overflow:hidden;border:1px solid var(--clay-pale);
+  transition:box-shadow .3s,transform .3s;background:var(--ivory)}
+.model-card:hover{box-shadow:0 8px 36px rgba(193,113,79,.1);transform:translateY(-3px)}
+.mc-header{padding:1.6rem 1.8rem 1.2rem;border-bottom:1px solid var(--clay-pale)}
+.mc-handle{font-family:'Space Mono',monospace;font-size:.75rem;color:var(--clay);
+  letter-spacing:.06em;margin-bottom:.4rem}
+.mc-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;margin-bottom:.2rem}
+.mc-followers{font-size:.72rem;color:var(--smoke)}
+.mc-body{padding:1.4rem 1.8rem}
+.mc-what{font-size:.8rem;color:#5a4f48;line-height:1.7;margin-bottom:1rem}
+.mc-lessons{display:flex;flex-direction:column;gap:.4rem}
+.mc-lesson{font-size:.75rem;color:#7a6f68;line-height:1.5;
+  padding-left:1rem;position:relative}
+.mc-lesson::before{content:'→';position:absolute;left:0;color:var(--clay);opacity:.6}
+.mc-focus{display:inline-block;margin-top:.9rem;padding:.25rem .7rem;border-radius:2rem;
+  background:rgba(193,113,79,.08);color:var(--clay-dark);
+  font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.1em}
+
+/* ── TEXT ON VIDEO ── */
+.text-section{background:var(--clay-pale)}
+.text-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+
+.tcard{background:var(--ivory);border-radius:5px;overflow:hidden;
+  border:1px solid rgba(193,113,79,.12);transition:box-shadow .3s}
+.tcard:hover{box-shadow:0 8px 30px rgba(193,113,79,.1)}
+.tc-top{padding:1.6rem 1.8rem 1.2rem;background:var(--earth)}
+.tc-type{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--clay);margin-bottom:.5rem}
+.tc-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--ivory)}
+.tc-bottom{padding:1.4rem 1.8rem}
+.tc-why{font-size:.8rem;color:#5a4f48;line-height:1.7;margin-bottom:1rem}
+.tc-examples{display:flex;flex-direction:column;gap:.4rem}
+.tc-ex{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;
+  color:var(--clay-dark);line-height:1.5;padding:.6rem .9rem;
+  background:var(--clay-pale);border-radius:3px}
+
+/* ── FILMING TIPS ── */
+.filming{background:var(--ivory)}
+.filming-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem}
+
+.film-col{}
+.film-col h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;
+  margin-bottom:1.5rem;padding-bottom:.7rem;border-bottom:1px solid var(--clay-pale)}
+.film-col h3 em{font-style:italic;color:var(--clay)}
+
+.film-tip{display:flex;gap:1rem;padding:.9rem 0;border-bottom:1px solid rgba(0,0,0,.04)}
+.film-tip:last-child{border-bottom:none}
+.ft-icon{font-size:1.3rem;flex-shrink:0;margin-top:.1rem}
+.ft-text{}
+.ft-title{font-size:.82rem;font-weight:500;margin-bottom:.2rem}
+.ft-desc{font-size:.76rem;color:#7a6f68;line-height:1.6}
+
+/* do/don't */
+.do-dont{margin-top:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:var(--clay-pale);border-radius:5px;overflow:hidden;grid-column:1/-1}
+.dd-side{background:var(--ivory);padding:2rem}
+.dd-label{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.15em;
+  text-transform:uppercase;margin-bottom:1rem}
+.dd-side.do .dd-label{color:var(--sage)}
+.dd-side.dont .dd-label{color:var(--smoke)}
+.dd-item{font-size:.8rem;color:#5a4f48;line-height:1.5;
+  padding:.5rem 0;border-bottom:1px solid rgba(0,0,0,.05)}
+.dd-item:last-child{border-bottom:none}
+
+/* ── WHERE TO FIND TRENDS ── */
+.where-section{background:var(--earth);color:var(--ivory)}
+.where-section h2{color:var(--ivory)}
+.where-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+
+.where-card{padding:2rem;border:1px solid rgba(255,255,255,.07);border-radius:4px;
+  transition:border-color .3s,transform .3s}
+.where-card:hover{border-color:rgba(193,113,79,.3);transform:translateY(-3px)}
+.wc-icon{font-size:1.8rem;margin-bottom:1rem}
+.wc-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;
+  color:var(--clay);margin-bottom:.5rem}
+.wc-desc{font-size:.78rem;color:rgba(253,250,245,.4);line-height:1.65}
+
+/* ── FOOTER ── */
+footer{background:var(--earth);padding:3.5rem 5rem;display:flex;
+  justify-content:space-between;align-items:center;color:rgba(253,250,245,.3)}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--clay)}
+.footer-sub{font-size:.72rem;margin-top:.3rem}
+.footer-right{font-family:'Space Mono',monospace;font-size:.6rem;text-align:right;line-height:1.8}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{padding:7rem 2rem 5rem}
+  section{padding:4rem 2rem}
+  .length-grid,.models-grid,.text-grid,.filming-grid,.where-grid,.audio-system{grid-template-columns:1fr}
+  .retention-rule{flex-direction:column;gap:1rem;text-align:center}
+  .rr-divider{display:none}
+  .do-dont{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:1.5rem;padding:3rem 2rem;text-align:center}
+  .footer-right{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">@serenacreando</a>
+  <span class="nav-label">Bonus Resource · Content Creation Tactics</span>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-deco">
+    <div class="hero-deco-circle"></div>
+    <div class="hero-deco-circle"></div>
+    <div class="hero-deco-circle"></div>
+  </div>
+  <div class="hero-left">
+    <div class="eyebrow">Bonus Resource</div>
+    <h1>Make content<br>that <em>the algorithm</em><br>can't ignore.</h1>
+    <p class="hero-body">The right length. The right audio. The right text on screen. These are not details — they are the difference between a video that stays in your feed and one that travels. This guide is about the craft of execution.</p>
+    <div class="stat-row">
+      <div class="stat-item">
+        <div class="n">7–15s</div>
+        <div class="l">highest retention window</div>
+      </div>
+      <div class="stat-item">
+        <div class="n">3s</div>
+        <div class="l">to hook or lose them</div>
+      </div>
+      <div class="stat-item">
+        <div class="n">80%</div>
+        <div class="l">more likely to finish with captions</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="length-viz">
+      <div class="lv-title">Retention Rate by Video Length</div>
+      <div class="lv-bars">
+        <div class="lv-bar-row">
+          <div class="lv-label">7–15s</div>
+          <div class="lv-track"><div class="lv-fill s1">60–80% completion</div></div>
+        </div>
+        <div class="lv-bar-row">
+          <div class="lv-label">15–30s</div>
+          <div class="lv-track"><div class="lv-fill s2">40–60% completion</div></div>
+        </div>
+        <div class="lv-bar-row">
+          <div class="lv-label">60–90s</div>
+          <div class="lv-track"><div class="lv-fill s3">+24% shares</div></div>
+        </div>
+        <div class="lv-bar-row">
+          <div class="lv-label">90s+</div>
+          <div class="lv-track"><div class="lv-fill s4">below 30%</div></div>
+        </div>
+      </div>
+      <div class="lv-note">Source: OpusClip 2025 · SocialInsider 2025 · SocialBee 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── VIDEO LENGTH ── -->
+<section class="length-section">
+  <div class="sec-eyebrow">01 — Video Length</div>
+  <h2>The right length<br>for <em>every type</em> of content.</h2>
+  <p class="sec-sub">There's no single perfect length — there's a right length for what you're trying to do. These are the windows that work, backed by 2025–2026 data.</p>
+
+  <div class="length-grid">
+
+    <div class="lcard reveal">
+      <div class="lcard-top">
+        <div class="lcard-time">7–15s</div>
+        <div class="lcard-name">The Loop</div>
+      </div>
+      <div class="lcard-body">
+        <p>Highest retention of any format — 60–80% completion rate. Short enough that viewers watch it again before they realize it. The algorithm sees replays as a gold signal.</p>
+        <div class="lcard-use">Perfect for:
+          <span>1-second cut process sequences, piece reveals, texture close-ups, "before and after" in a single beat.</span>
+        </div>
+        <div class="lcard-badge badge-best">⭐ Highest reach potential</div>
+      </div>
+    </div>
+
+    <div class="lcard reveal" style="transition-delay:.1s">
+      <div class="lcard-top">
+        <div class="lcard-time">15–30s</div>
+        <div class="lcard-name">The Sweet Spot</div>
+      </div>
+      <div class="lcard-body">
+        <p>75% of users prefer this length. Enough room for a full visual idea — a story beat, a reaction, a reveal with text. The most shareable format for new audiences.</p>
+        <div class="lcard-use">Perfect for:
+          <span>Trending audio formats, text-on-video storytelling, piece origin moment, studio aesthetic videos.</span>
+        </div>
+        <div class="lcard-badge badge-best">⭐ Best for discovery</div>
+      </div>
+    </div>
+
+    <div class="lcard reveal" style="transition-delay:.2s">
+      <div class="lcard-top">
+        <div class="lcard-time">60–90s</div>
+        <div class="lcard-name">The Story</div>
+      </div>
+      <div class="lcard-body">
+        <p>Generates 24% more shares on average than shorter clips. Viewers who stay are highly invested — these are the people who DM you. Strong narrative arc required.</p>
+        <div class="lcard-use">Perfect for:
+          <span>A piece's full origin story, personal belief monologue, emotional studio day, slow transformation video.</span>
+        </div>
+        <div class="lcard-badge badge-good">Good for deep connection</div>
+      </div>
+    </div>
+
+    <div class="lcard reveal" style="transition-delay:.3s">
+      <div class="lcard-top">
+        <div class="lcard-time">90s+</div>
+        <div class="lcard-name">The Exception</div>
+      </div>
+      <div class="lcard-body">
+        <p>Rarely maintains above 30% retention. Only justified if the content has a clear, gripping narrative the whole way through. Don't default to long — earn it.</p>
+        <div class="lcard-use">Only if:
+          <span>You have a genuinely compelling story with no dead seconds. Treat every moment like the first three.</span>
+        </div>
+        <div class="lcard-badge badge-story">Use sparingly</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="retention-rule reveal">
+    <div class="rr-stat">
+      <div class="rr-big">10s</div>
+      <div class="rr-small">80% retention</div>
+    </div>
+    <div class="rr-divider"></div>
+    <div class="rr-stat">
+      <div class="rr-big">beats</div>
+      <div class="rr-small"></div>
+    </div>
+    <div class="rr-divider"></div>
+    <div class="rr-stat">
+      <div class="rr-big">60s</div>
+      <div class="rr-small">30% retention</div>
+    </div>
+    <div class="rr-divider"></div>
+    <div class="rr-text">
+      <strong>The golden rule:</strong> a 10-second Reel with 80% retention beats a 60-second Reel with 30% retention — every single time. The algorithm rewards completion, not length.
+    </div>
+  </div>
+</section>
+
+<!-- ── TRENDING AUDIO ── -->
+<section style="background:var(--earth);padding:6rem 5rem">
+  <div class="sec-eyebrow" style="color:var(--clay)">02 — Trending Audio</div>
+  <h2 style="color:var(--ivory);margin-bottom:.5rem">Jump on the audio.<br><em>Own it with your text.</em></h2>
+  <p class="sec-sub" style="color:rgba(253,250,245,.4);margin-bottom:3.5rem">
+    This is the move that works right now — and Serena already knows this. Use what's already getting algorithmic push, then make the content entirely yours through what you put on screen.
+  </p>
+
+  <div class="audio-system">
+
+    <div class="audio-how">
+      <div class="audio-step reveal">
+        <div class="as-num">01</div>
+        <div class="as-content">
+          <div class="as-title">Find the audio before it peaks</div>
+          <div class="as-body">Go to your Instagram Professional Dashboard → Tips & Resources → Trending Audio. You'll see a list of the top 50 trending sounds updated every few days. Find sounds that have under 50K Reels — they're rising but not yet saturated.</div>
+          <div class="as-tip">→ Also follow @creators on Instagram — they post weekly trend reports</div>
+        </div>
+      </div>
+
+      <div class="audio-step reveal" style="transition-delay:.1s">
+        <div class="as-num">02</div>
+        <div class="as-content">
+          <div class="as-title">Pick audio that matches your world</div>
+          <div class="as-body">Trending audio works best when it already has the right emotional register for your content. Cinematic, moody, elegant, or atmospheric tracks fit ceramics and art naturally. Avoid comedy or gimmick audio unless you're doing something intentionally playful.</div>
+          <div class="as-tip">→ Current formats working well: slow piano versions, nostalgic tracks, confident instrumentals</div>
+        </div>
+      </div>
+
+      <div class="audio-step reveal" style="transition-delay:.2s">
+        <div class="as-num">03</div>
+        <div class="as-content">
+          <div class="as-title">Layer your own audio underneath</div>
+          <div class="as-body">Already have original audio or voiceover? Use the trending sound at 1% volume — the algorithm still registers it as trending, your audience hears your real sound. Set Camera Audio to 100%, trending track to 1% in the audio controls.</div>
+          <div class="as-tip">→ Don't set to 0% — Instagram won't recognize the trending sound</div>
+        </div>
+      </div>
+
+      <div class="audio-step reveal" style="transition-delay:.3s">
+        <div class="as-num">04</div>
+        <div class="as-content">
+          <div class="as-title">Match your cuts to the beat</div>
+          <div class="as-body">When using music, cut your clips to beat drops, natural rhythm shifts, or lyric moments. A process sequence where each 1-second clip lands exactly on a beat feels satisfying and professional — viewers watch again to feel the rhythm.</div>
+          <div class="as-tip">→ Use CapCut's beat sync feature to auto-align cuts to the music</div>
+        </div>
+      </div>
+
+      <div class="audio-trick reveal">
+        <div class="at-icon">⚡</div>
+        <div>
+          <div class="at-label">The Algorithm Truth</div>
+          <div class="at-text">Instagram explicitly boosts Reels using trending sounds to more users. The same video with trending audio vs. no audio can see 3–5× the reach. This is not optional — it's infrastructure. Your content carries the soul; the audio carries it further.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="audio-overlay">
+
+      <div class="overlay-card reveal">
+        <div class="oc-tag">Format That Works Now</div>
+        <div class="oc-title">Trending Audio + Negative Hook Text</div>
+        <div class="oc-desc">Use a moody, trending track (currently: piano versions, nostalgic 80s tracks, cinematic instrumentals) while on-screen text opens with a statement that names a frustration or feeling your buyer already has. The contrast between atmospheric sound and direct text is magnetic.</div>
+        <div class="oc-example">
+          <div class="ex-label">Example text overlay</div>
+          <p>"You're not bad at decorating. You just haven't found the right object yet."</p>
+        </div>
+      </div>
+
+      <div class="overlay-card reveal" style="transition-delay:.1s">
+        <div class="oc-tag">Format That Works Now</div>
+        <div class="oc-title">Trending Audio + Process Cuts + One Line</div>
+        <div class="oc-desc">Rapid 1-second cuts of your hands working, synced to beat drops. Then a single line of text appears at the end — a belief, a feeling, a description of the piece. Nothing else. The simplicity is the point. The trend carries it; your world defines it.</div>
+        <div class="oc-example">
+          <div class="ex-label">Example closing text</div>
+          <p>"Made slowly. Meant to stay."</p>
+        </div>
+      </div>
+
+      <div class="overlay-card reveal" style="transition-delay:.2s">
+        <div class="oc-tag">Format That Works Now</div>
+        <div class="oc-title">Trending Audio + "If you are..." Hook</div>
+        <div class="oc-desc">Harry Styles' comeback track is currently driving this format. Start with "If you are ___" as on-screen text — filling in your ideal buyer's identity — then show clips of your work in quick succession. It works because it's self-selecting: the right person immediately feels called in.</div>
+        <div class="oc-example">
+          <div class="ex-label">Example text overlay</div>
+          <p>"If you are someone who believes the objects in your home should mean something —"</p>
+        </div>
+      </div>
+
+      <div class="overlay-card reveal" style="transition-delay:.3s">
+        <div class="oc-tag">Format That Works Now</div>
+        <div class="oc-title">Trending Audio + Reveal Format</div>
+        <div class="oc-desc">Open on the back or base of a piece, then rotate or flip to reveal the front at the audio's beat drop. Artists pairing this with cinematic tracks get strong loop rates — viewers replay to watch the reveal again. Add minimal text like "6 weeks of making this" for context.</div>
+        <div class="oc-example">
+          <div class="ex-label">Example closing text</div>
+          <p>"Worth every failed attempt."</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── TEXT ON VIDEO ── -->
+<section class="text-section">
+  <div class="sec-eyebrow">03 — Text On Screen</div>
+  <h2>Your text IS<br>your <em>second hook.</em></h2>
+  <p class="sec-sub">75% of people scroll with sound off. Your on-screen text is what your video says when nobody's listening. It needs to earn the watch on its own.</p>
+
+  <div class="text-grid">
+
+    <div class="tcard reveal">
+      <div class="tc-top">
+        <div class="tc-type">Hook Type</div>
+        <div class="tc-name">The Self-Identifier</div>
+      </div>
+      <div class="tc-bottom">
+        <p class="tc-why">Opens with a statement that makes the viewer think "that's me." Appears in the first 1–2 seconds. No preamble. Just the truth that makes them stop scrolling because they've been seen.</p>
+        <div class="tc-examples">
+          <div class="tc-ex">"For the people who eat breakfast slowly on purpose."</div>
+          <div class="tc-ex">"If you've ever chosen a mug because of how it felt in your hands —"</div>
+          <div class="tc-ex">"Some of us need our homes to feel like ours."</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tcard reveal" style="transition-delay:.1s">
+      <div class="tc-top">
+        <div class="tc-type">Hook Type</div>
+        <div class="tc-name">The Negative Hook</div>
+      </div>
+      <div class="tc-bottom">
+        <p class="tc-why">Names a frustration before offering a resolution. Currently one of the highest-performing text formats on Reels. Leads with tension — viewers stay because the statement creates an open loop their brain needs to close.</p>
+        <div class="tc-examples">
+          <div class="tc-ex">"You're not bad at decorating. You just haven't found the right object."</div>
+          <div class="tc-ex">"Mass-produced things don't feel empty because they're cheap. They feel empty because nobody made them."</div>
+          <div class="tc-ex">"Your home doesn't need more things. It needs fewer, better ones."</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tcard reveal" style="transition-delay:.2s">
+      <div class="tc-top">
+        <div class="tc-type">Hook Type</div>
+        <div class="tc-name">The Belief Drop</div>
+      </div>
+      <div class="tc-bottom">
+        <p class="tc-why">A single sentence that says what you believe — no explanation. Appears over beautiful visuals. Doesn't need context. The best ones are slightly counterintuitive, which creates a 2-second pause where the viewer re-reads it.</p>
+        <div class="tc-examples">
+          <div class="tc-ex">"Handmade things carry the energy of the person who made them."</div>
+          <div class="tc-ex">"Slow things last longer than fast ones. In every sense."</div>
+          <div class="tc-ex">"What you surround yourself with is a form of self-portrait."</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tcard reveal" style="transition-delay:.3s">
+      <div class="tc-top">
+        <div class="tc-type">Hook Type</div>
+        <div class="tc-name">The Closing Line</div>
+      </div>
+      <div class="tc-bottom">
+        <p class="tc-why">Appears in the last 1–2 seconds. The emotional punctuation of the video. After showing a process sequence or reveal, one line lands the meaning — it's what the viewer carries away. Makes them more likely to save, share, or comment.</p>
+        <div class="tc-examples">
+          <div class="tc-ex">"Made slowly. Meant to last."</div>
+          <div class="tc-ex">"This one took 3 weeks and 2 failed attempts. Worth it."</div>
+          <div class="tc-ex">"Some things just needed to exist."</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FILMING TIPS ── -->
+<section class="filming">
+  <div class="sec-eyebrow">04 — Filming Tips</div>
+  <h2>Shoot it right<br>the <em>first time.</em></h2>
+  <p class="sec-sub">You don't need more equipment. You need better habits. These are the practices that separate forgettable videos from ones that get saved and replayed.</p>
+
+  <div class="filming-grid">
+
+    <div class="film-col reveal">
+      <h3>For <em>Process Reels</em></h3>
+      <div class="film-tip">
+        <div class="ft-icon">📱</div>
+        <div class="ft-text">
+          <div class="ft-title">Film vertical, always 9:16</div>
+          <div class="ft-desc">Never crop from horizontal — you lose quality and the framing suffers. Set your phone to record in portrait from the start. Your hands, the clay, the piece — all centered.</div>
+        </div>
+      </div>
+      <div class="film-tip">
+        <div class="ft-icon">⏱️</div>
+        <div class="ft-text">
+          <div class="ft-title">Film 3–4 seconds, use 1</div>
+          <div class="ft-desc">Record each process moment for 3–4 seconds — you'll cut it down to 1 in editing. This gives you room to find the perfect moment in the clip rather than rushing the cut.</div>
+        </div>
+      </div>
+      <div class="film-tip">
+        <div class="ft-icon">🔍</div>
+        <div class="ft-text">
+          <div class="ft-title">Get closer than feels comfortable</div>
+          <div class="ft-desc">Extreme close-ups on texture, glaze edges, and hand movements are what make ceramic videos hypnotic. Viewers can practically feel the clay. Pull back is not your friend here.</div>
+        </div>
+      </div>
+      <div class="film-tip">
+        <div class="ft-icon">🌅</div>
+        <div class="ft-text">
+          <div class="ft-title">Shoot in one light source</div>
+          <div class="ft-desc">Natural window light from one direction. Consistency across clips is what makes fast-cut sequences feel cohesive, not chaotic. Same light, same warmth, different angles.</div>
+        </div>
+      </div>
+      <div class="film-tip">
+        <div class="ft-icon">📦</div>
+        <div class="ft-text">
+          <div class="ft-title">Batch film on studio days</div>
+          <div class="ft-desc">Set up your phone on a small tripod or propped position before you start working. Let it capture the whole session. You'll have 10× more footage to choose from with zero extra effort.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="film-col reveal" style="transition-delay:.15s">
+      <h3>For <em>Piece Reveal Reels</em></h3>
+      <div class="film-tip">
+        <div class="ft-icon">🤍</div>
+        <div class="ft-text">
+          <div class="ft-title">White background = editorial power</div>
+          <div class="ft-desc">A clean white background is not "shop" — it's gallery. It says the piece is strong enough to need nothing else. Alternate between white and styled context. Both serve the work.</div>
+        </div>
+      </div>
+      <div class="film-tip">
+        <div class="ft-icon">🔄</div>
+        <div class="ft-text">
+          <div class="ft-title">Slow rotation beats static</div>
+          <div class="ft-desc">Place the piece on a turntable or rotate by hand very slowly. A 5-second slow 360° shows every angle and reads as intentional, unhurried, confident. It also loops beautifully.</div>
+        </div>
+      </div>
+      <div class="film-tip">
+        <div class="ft-icon">✋</div>
+        <div class="ft-text">
+          <div class="ft-title">Put hands in the frame</div>
+          <div class="ft-desc">Holding the piece, turning it, setting it down. Hands make objects feel real and scale-legible. They also signal "handmade" in a way that no caption can replace.</div>
+        </div>
+      </div>
+      <div class="film-tip">
+        <div class="ft-icon">✂️</div>
+        <div class="ft-text">
+          <div class="ft-title">Cut on movement</div>
+          <div class="ft-desc">Edit cuts to happen the moment something moves — a hand placing a piece, a reveal flip, a glaze pour beginning. Motion-cuts feel intentional; cuts on static frames feel choppy.</div>
+        </div>
+      </div>
+      <div class="film-tip">
+        <div class="ft-icon">💬</div>
+        <div class="ft-text">
+          <div class="ft-title">Add captions to every video</div>
+          <div class="ft-desc">80% of viewers are more likely to finish a video when captions are available. Instagram's auto-caption tool is good enough to start — then edit for accuracy and tone.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="do-dont reveal">
+      <div class="dd-side do">
+        <div class="dd-label">✓ Do</div>
+        <div class="dd-item">Cut quickly — under 2 seconds per clip in a process sequence</div>
+        <div class="dd-item">Use jump cuts with a clear rhythm (every beat, every half-beat)</div>
+        <div class="dd-item">Add on-screen text in the first 1–2 seconds</div>
+        <div class="dd-item">Film more than you need, edit ruthlessly</div>
+        <div class="dd-item">Show your hands — make the "handmade" legible</div>
+        <div class="dd-item">End with a feeling, not a call to action</div>
+        <div class="dd-item">Repurpose the same clip for Instagram AND TikTok (no watermark)</div>
+      </div>
+      <div class="dd-side dont">
+        <div class="dd-label">✗ Don't</div>
+        <div class="dd-item">Start with a logo, intro, or "hey guys"</div>
+        <div class="dd-item">Use shaky footage — prop your phone or use a small tripod</div>
+        <div class="dd-item">Go over 30 seconds unless the story truly earns it</div>
+        <div class="dd-item">Use audio that clashes with your aesthetic world</div>
+        <div class="dd-item">Forget captions — 75% watch with sound off</div>
+        <div class="dd-item">Post horizontal video — always 9:16</div>
+        <div class="dd-item">Add text that explains what the viewer can already see</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── ACCOUNTS TO STUDY ── -->
+<section class="models-section">
+  <div class="sec-eyebrow">05 — Accounts to Study</div>
+  <h2>Ceramicists who sell<br>to <em>collectors</em>, not just students.</h2>
+  <p class="sec-sub">Not to copy — to understand the patterns. How they frame their work, what they say in captions, how they use video. Study these with strategic eyes.</p>
+
+  <div class="models-grid">
+
+    <div class="model-card reveal">
+      <div class="mc-header">
+        <div class="mc-handle">@shelby.sherritt</div>
+        <div class="mc-name">Shelby Sherritt</div>
+        <div class="mc-followers">394K followers · Australia</div>
+      </div>
+      <div class="mc-body">
+        <p class="mc-what">Small batch pottery with a cult following. Her drops sell out in minutes. Almost no educational content — all identity, aesthetic, and scarcity. Her captions are minimal; the work speaks.</p>
+        <div class="mc-lessons">
+          <div class="mc-lesson">Studies how scarcity language creates urgency without urgency tactics</div>
+          <div class="mc-lesson">Process videos that feel intimate, not instructional</div>
+          <div class="mc-lesson">Consistent warm earthy palette — her feed is a single mood</div>
+          <div class="mc-lesson">Announces restocks via email list, keeps social as desire-building only</div>
+        </div>
+        <div class="mc-focus">Desire + Scarcity</div>
+      </div>
+    </div>
+
+    <div class="model-card reveal" style="transition-delay:.1s">
+      <div class="mc-header">
+        <div class="mc-handle">@female.alchemy</div>
+        <div class="mc-name">Tatiana (Female Alchemy)</div>
+        <div class="mc-followers">304K followers</div>
+      </div>
+      <div class="mc-body">
+        <p class="mc-what">Combines a strong personal identity with sculptural, collector-level work. Her content is more personal and philosophical — she shares beliefs about art and making, not technique. Collector-focused audience.</p>
+        <div class="mc-lessons">
+          <div class="mc-lesson">Studies belief-statement captions that attract philosophical buyers</div>
+          <div class="mc-lesson">How to show the artist behind the work without over-explaining</div>
+          <div class="mc-lesson">Video pacing that feels like watching art, not a tutorial</div>
+          <div class="mc-lesson">Strong personal brand that makes collectors feel they know her</div>
+        </div>
+        <div class="mc-focus">Identity + Philosophy</div>
+      </div>
+    </div>
+
+    <div class="model-card reveal" style="transition-delay:.2s">
+      <div class="mc-header">
+        <div class="mc-handle">@helen_levi</div>
+        <div class="mc-name">Helen Levi</div>
+        <div class="mc-followers">185K followers · New York</div>
+      </div>
+      <div class="mc-body">
+        <p class="mc-what">Open studio every Saturday. Her Instagram is warm, human, and unhurried. She documents her process without teaching it. Her pieces sell to collectors who feel like they're buying from a friend they admire.</p>
+        <div class="mc-lessons">
+          <div class="mc-lesson">Studies how studio access creates intimacy without tutorials</div>
+          <div class="mc-lesson">Casual, unpolished moments alongside beautiful finished work</div>
+          <div class="mc-lesson">Caption tone: journal entry, not content calendar</div>
+          <div class="mc-lesson">Community that shows up in person because of what she built online</div>
+        </div>
+        <div class="mc-focus">Intimacy + Community</div>
+      </div>
+    </div>
+
+    <div class="model-card reveal" style="transition-delay:.3s">
+      <div class="mc-header">
+        <div class="mc-handle">@handandfire</div>
+        <div class="mc-name">Hand and Fire</div>
+        <div class="mc-followers">241K followers · Oregon</div>
+      </div>
+      <div class="mc-body">
+        <p class="mc-what">Slip casting and limited editions with a strong artisanal identity. Her shop updates create genuine excitement. She's studied what drives collector behavior and built her release strategy around it.</p>
+        <div class="mc-lessons">
+          <div class="mc-lesson">Studies limited edition drop strategy — how to build anticipation</div>
+          <div class="mc-lesson">Process videos that emphasize craft and time investment</div>
+          <div class="mc-lesson">How to announce a shop update without feeling salesy</div>
+          <div class="mc-lesson">Consistent vocabulary that trains buyers to expect and prepare for drops</div>
+        </div>
+        <div class="mc-focus">Drop Strategy + Craft</div>
+      </div>
+    </div>
+
+    <div class="model-card reveal" style="transition-delay:.1s">
+      <div class="mc-header">
+        <div class="mc-handle">@biancapintan</div>
+        <div class="mc-name">Bianca Pintan</div>
+        <div class="mc-followers">180K followers</div>
+      </div>
+      <div class="mc-body">
+        <p class="mc-what">Teaching hand-building with bold aesthetic and strong photography — similar space to Serena. Studies how she balances educational content with collector-facing artistic identity. A direct reference point.</p>
+        <div class="mc-lessons">
+          <div class="mc-lesson">Studies how she codes the same content for two audiences simultaneously</div>
+          <div class="mc-lesson">Photography style: bold matte colors that photograph strikingly</div>
+          <div class="mc-lesson">How she positions herself as creative authority, not just teacher</div>
+          <div class="mc-lesson">Visual consistency that reads as professional across every post</div>
+        </div>
+        <div class="mc-focus">Most Similar POV to Serena</div>
+      </div>
+    </div>
+
+    <div class="model-card reveal" style="transition-delay:.2s">
+      <div class="mc-header">
+        <div class="mc-handle">@tortus</div>
+        <div class="mc-name">Eric Landon (Tortus)</div>
+        <div class="mc-followers">1.3M followers · Copenhagen</div>
+      </div>
+      <div class="mc-body">
+        <p class="mc-what">The biggest ceramicist on Instagram. Almost zero educational content — pure process beauty, philosophical captions, and a world that feels meditative. Sells to collectors globally. Studies how scale doesn't change the formula.</p>
+        <div class="mc-lessons">
+          <div class="mc-lesson">Studies how meditative process videos create massive organic reach</div>
+          <div class="mc-lesson">Captions that read like short essays or poetry, not product descriptions</div>
+          <div class="mc-lesson">How world-building at scale still feels personal and intimate</div>
+          <div class="mc-lesson">The power of doing one thing deeply vs. many things broadly</div>
+        </div>
+        <div class="mc-focus">The North Star Account</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── WHERE TO FIND TRENDS ── -->
+<section class="where-section">
+  <div class="sec-eyebrow" style="color:var(--clay)">06 — Finding Trends</div>
+  <h2 style="color:var(--ivory);margin-bottom:.5rem">Where to find<br><em>what's trending</em> this week.</h2>
+  <p class="sec-sub" style="color:rgba(253,250,245,.4);margin-bottom:3.5rem">Trends move fast. These are the reliable sources to check weekly — not monthly — so you catch audio early, before it's saturated.</p>
+
+  <div class="where-grid">
+
+    <div class="where-card reveal">
+      <div class="wc-icon">📊</div>
+      <div class="wc-name">Instagram Trending Audio</div>
+      <p class="wc-desc">Go to your profile → Professional Dashboard → Tips & Resources → Trending Audio. A built-in list of the top 50 trending sounds updated every few days. The most reliable source because it's from the platform itself. Bookmark this and check it twice a week.</p>
+    </div>
+
+    <div class="where-card reveal" style="transition-delay:.1s">
+      <div class="wc-icon">👤</div>
+      <div class="wc-name">@creators on Instagram</div>
+      <p class="wc-desc">Instagram's official creator account posts weekly trend reports including trending audio, format ideas, and algorithm updates. Follow it and check every Monday morning. They share what the platform is actively pushing — that's real signal.</p>
+    </div>
+
+    <div class="where-card reveal" style="transition-delay:.2s">
+      <div class="wc-icon">🎵</div>
+      <div class="wc-name">Your Explore & Reels Feed</div>
+      <p class="wc-desc">When you see the same audio appearing in 3–5 different Reels in one scroll session — that's your signal it's rising. Tap the audio name → check how many Reels use it. Under 50K? You're early. Over 500K? You're late. Act fast on what you find.</p>
+    </div>
+
+    <div class="where-card reveal" style="transition-delay:.3s">
+      <div class="wc-icon">📰</div>
+      <div class="wc-name">Later, Buffer & HeyOrca</div>
+      <p class="wc-desc">These scheduling tools publish updated weekly trend roundups — "Trending Audio This Week" articles updated daily. Later.com and Buffer Resources are especially reliable. Bookmark their trend pages and check every Monday. They do the research so you don't have to.</p>
+    </div>
+
+    <div class="where-card reveal" style="transition-delay:.15s">
+      <div class="wc-icon">🎬</div>
+      <div class="wc-name">TikTok Creator Center</div>
+      <p class="wc-desc">TikTok's trend often predicts Instagram's trend by 1–2 weeks. Go to TikTok → Creator Tools → Trend Discovery. Filter by music. What's peaking on TikTok right now will likely be trending on Reels in the next 7–14 days. Use this as your early warning system.</p>
+    </div>
+
+    <div class="where-card reveal" style="transition-delay:.25s">
+      <div class="wc-icon">💾</div>
+      <div class="wc-name">Save Audio As You Scroll</div>
+      <p class="wc-desc">When you hear something that feels right — save it immediately using the bookmark icon on the audio page. Build a personal library of saved sounds organized by mood: atmospheric, cinematic, confident, melancholy. When you're ready to film, you already have your shortlist.</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-brand">@serenacreando</div>
+    <div class="footer-sub">Content Creation Tactics — Bonus Resource</div>
+  </div>
+  <div class="footer-right">
+    Método Serena Pro<br>
+    serenacreando.com
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
+}, { threshold: .08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
